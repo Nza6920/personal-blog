@@ -19,16 +19,16 @@ trait HashIdHelper
     }
 
     // 先将参数 decode 为模型id，再调用父类的 resolveRouteBinding 方法
-    public function resolveRouteBinding($value)
+    public function resolveRouteBinding($value, $field = null)
     {
-        if (!is_numeric($value)){
+        if (($field === null || $field === $this->getKeyName()) && !is_numeric($value)) {
           $value = current(Hashids::decode($value));
           if (!$value) {
               return;
           }
         }
 
-        return parent::resolveRouteBinding($value);
+        return parent::resolveRouteBinding($value, $field);
     }
 
     // 使用 hash_id 生成 URL
